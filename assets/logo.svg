@@ -1,0 +1,8 @@
+<svg width="200" height="60" viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .logo-amine { fill: #FF6600; font-family: Arial, sans-serif; font-weight: bold; font-size: 28px; }
+        .logo-ai { fill: #0070C0; font-family: Arial, sans-serif; font-weight: bold; font-size: 28px; }
+    </style>
+    <text x="0" y="40" class="logo-amine">AMINE</text>
+    <text x="120" y="40" class="logo-ai">AI</text>
+</svg>
