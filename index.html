@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMINE AI - Design Graphique & Communication Digitale</title>
+    <meta name="description" content="Agence de design graphique, sérigraphie et marketing digital. Création d'identité visuelle, supports de communication et stratégies digitales.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/preloader.css">
+    <link rel="stylesheet" href="css/hero.css">
+    <link rel="stylesheet" href="css/services.css">
+    <link rel="stylesheet" href="css/solutions.css">
+    <link rel="stylesheet" href="css/about.css">
+    <link rel="stylesheet" href="css/partners.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        /* Styles temporaires pour débogage */
+        body { 
+            background-color: white; 
+            --primary-color: #0e0031;  /* Violet foncé */
+            --secondary-color: #ef3b85;  /* Rose/Magenta */
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        /* Animation de flottement */
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+        
+        .floating-shape {
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        /* Styles pour les sections */
+        .section-padding {
+            padding: 100px 0;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+            box-sizing: border-box;
+        }
+        
+        /* Styles pour les boutons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            box-shadow: 0 10px 20px rgba(0, 112, 192, 0.2);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 112, 192, 0.3);
+        }
+        
+        .btn i {
+            margin-left: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .btn:hover i {
+            transform: translateX(5px);
+        }
+        
+        .about-cta .btn i {
+            margin-left: 12px;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            top: 1px;
+        }
+        
+        .about-cta .btn:hover i {
+            transform: translateX(8px);
+        }
+        
+        /* Styles pour la section Ils nous font confiance */
+        .trusted-by {
+            padding: 60px 0;
+            background: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 30px;
+            align-items: center;
+            margin: 50px 0;
+            padding: 0 20px;
+        }
+        
+        .client-logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 120px;
+        }
+        
+        .client-logo:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .client-logo img {
+            max-width: 80%;
+            max-height: 60px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            filter: grayscale(100%) opacity(0.7);
+            transition: filter 0.3s ease;
+        }
+        
+        .client-logo:hover img {
+            filter: grayscale(0) opacity(1);
+        }
+        
+        .testimonials {
+            margin-top: 80px;
+            text-align: center;
+        }
+        
+        .testimonials-title {
+            font-size: 1.8rem;
+            color: #2d3748;
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .testimonials-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        .testimonial-slider {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .testimonial {
+            background: #fff;
+            border-radius: 12px;
+            padding: 35px 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .testimonial:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .testimonial-content {
+            position: relative;
+        }
+        
+        .testimonial-content p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #4a5568;
+            margin-bottom: 25px;
+            font-style: italic;
+            position: relative;
+            padding: 0 15px;
+        }
+        
+        .testimonial-content p::before,
+        .testimonial-content p::after {
+            content: '"';
+            font-size: 4rem;
+            color: var(--primary-color);
+            opacity: 0.2;
+            position: absolute;
+            font-family: serif;
+            line-height: 1;
+        }
+        
+        .testimonial-content p::before {
+            top: -20px;
+            left: -10px;
+        }
+        
+        .testimonial-content p::after {
+            bottom: -40px;
+            right: -10px;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 25px;
+        }
+        
+        .author-info h4 {
+            margin: 0;
+            color: #2d3748;
+            font-size: 1.1rem;
+        }
+        
+        .author-info span {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .clients-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            
+            .client-logo {
+                padding: 15px;
+                height: 100px;
+            }
+            
+            .testimonial {
+                padding: 25px 20px;
+            }
+            
+            .testimonials-title {
+                font-size: 1.5rem;
+            }
+        }
+        
+        /* Styles spécifiques pour la section À Propos */
+        .about {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            padding: 80px 0;
+        }
+        
+        .about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGUiPjxyZWN0IGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHg9IjAiIHk9IjAiPjwvcmVjdD48L2c+PC9zdmc+');
+            opacity: 0.8;
+            z-index: 0;
+        }
+        
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        
+        .about-image {
+            position: relative;
+            z-index: 2;
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .about-image:hover {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+        
+        .image-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            transform: translateZ(0);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            background: white;
+            padding: 15px;
+        }
+        
+        .image-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 15px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+        
+        .main-image {
+            width: 100%;
+            display: block;
+            border-radius: 10px;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateZ(0);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .about-image:hover .main-image {
+            transform: scale(1.03) translateZ(0);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+        }
+        
+        .experience-badge {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 18px 22px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 112, 192, 0.25);
+            z-index: 3;
+            transform: rotate(5deg);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .about-image:hover .experience-badge {
+            transform: rotate(0deg) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 112, 192, 0.3);
+        }
+        
+        .years {
+            display: block;
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+        
+        .experience-badge .text {
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .about-content {
+            position: relative;
+            z-index: 2;
+            padding: 20px 0;
+        }
+        
+        .section-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(0,112,192,0.1), rgba(255,102,0,0.1));
+            color: var(--primary-color);
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 8px 18px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .section-tag::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,112,192,0.15), rgba(255,102,0,0.15));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .section-tag:hover::before {
+            opacity: 1;
+        }
+        
+        .section-title {
+            font-size: 2.8rem;
+            color: #1a202c;
+            margin: 0 0 25px 0;
+            line-height: 1.2;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+        
+        .about-text {
+            color: #4a5568;
+            line-height: 1.9;
+            margin-bottom: 15px;
+            font-size: 1.15rem;
+            font-weight: 400;
+            position: relative;
+            padding-left: 20px;
+            border-left: 3px solid var(--primary-color);
+        }
+        
+        .about-features {
+            margin: 30px 0;
+        }
+        
+        .feature {
+            display: flex;
+            margin-bottom: 30px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+        
+        .feature:last-child {
+            margin-bottom: 0;
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(0,112,192,0.08), rgba(255,102,0,0.08));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .feature-icon i {
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-content h3 {
+            font-size: 1.25rem;
+            color: #2d3748;
+            margin: 0 0 8px 0;
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+        
+        .feature-content p {
+            color: #4a5568;
+            margin: 0;
+            font-size: 1rem;
+            line-height: 1.7;
+            transition: color 0.3s ease;
+        }
+        
+        .about-stats {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0 25px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .about-stats::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0,112,192,0.03), rgba(255,102,0,0.03));
+            z-index: -1;
+        }
+        
+        .stat {
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+        
+        .stat:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.1), transparent);
+        }
+        
+        .stat-number {
+            display: inline-block;
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .stat-number::after {
+            content: '+';
+            position: absolute;
+            right: -15px;
+            top: 5px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0.8;
+        }
+        
+        .stat[data-suffix="%"] .stat-number::after {
+            content: '%';
+            opacity: 0.8;
+        }
+        
+        .stat-label {
+            font-size: 0.95rem;
+            color: #4a5568;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+        
+        .about-cta {
+            margin-top: 30px;
+        }
+        
+        .about-cta .btn {
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            padding: 16px 35px;
+            font-size: 1.05rem;
+            letter-spacing: 0.5px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .about-cta .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            z-index: -1;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            opacity: 0;
+        }
+        
+        .about-cta .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 112, 192, 0.3);
+        }
+        
+        .about-cta .btn:hover::before {
+            opacity: 1;
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(3deg); }
+        }
+        
+        .floating-shape {
+            position: absolute;
+            z-index: -1;
+            border-radius: 50%;
+            filter: blur(5px);
+            opacity: 0.7;
+            animation: float 12s ease-in-out infinite;
+        }
+        
+        .shape-1 {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(0,112,192,0.1), rgba(255,102,0,0.1));
+            top: -50px;
+            left: -50px;
+            animation-delay: 0s;
+        }
+        
+        .shape-2 {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, rgba(0,112,192,0.1), rgba(255,102,0,0.1));
+            bottom: -30px;
+            right: -30px;
+            animation-delay: 2s;
+            animation-duration: 15s;
+        }
+        
+        /* Effets de survol */
+        .feature:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature:hover .feature-icon {
+            transform: scale(1.1);
+        }
+        
+        .feature:hover .feature-icon::before {
+            opacity: 1;
+        }
+        
+        .feature:hover .feature-icon i {
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .feature:hover h3 {
+            color: var(--primary-color);
+        }
+        
+        .feature:hover p {
+            color: #2d3748;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 50px;
+                padding: 0 20px;
+            }
+            
+            .about-image {
+                max-width: 600px;
+                margin: 0 auto;
+            }
+            
+            .section-title {
+                font-size: 2.4rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .about-stats {
+                flex-direction: column;
+                gap: 25px;
+                text-align: center;
+                padding: 30px 20px;
+            }
+            
+            .stat:not(:last-child) {
+                padding-bottom: 25px;
+                border-bottom: 1px solid rgba(0,0,0,0.05);
+            }
+            
+            .stat:not(:last-child)::after {
+                display: none;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .about-text {
+                font-size: 1.05rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .about {
+                padding: 80px 0;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .feature {
+                flex-direction: column;
+                text-align: center;
+                padding: 25px 20px;
+            }
+            
+            .feature-icon {
+                margin: 0 auto 20px;
+            }
+            
+            .about-cta .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        /* Effets de survol */
+        .about-image:hover .main-image {
+            transform: scale(1.03);
+        }
+        
+        .feature:hover {
+            transform: translateX(10px);
+        }
+        
+        .feature:hover .feature-icon {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            transform: rotate(5deg);
+        }
+        
+        #apropos {
+            background-color: #f9fbfd !important;
+            padding: 100px 0 !important;
+            display: block !important;
+            position: relative !important;
+            z-index: 1 !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+            height: auto !important;
+            overflow: visible !important;
+            border: 2px solid red !important; /* Pour visualiser la section */
+        }
+        
+        .about-container {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr !important;
+            gap: 60px !important;
+            align-items: center !important;
+            max-width: 1200px !important;
+            margin: 0 auto !important;
+            padding: 0 15px !important;
+        }
+        
+        .about-image {
+            position: relative !important;
+            width: 100% !important;
+        }
+        
+        .about-image img {
+            width: 100% !important;
+            border-radius: 15px !important;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1) !important;
+            display: block !important;
+        }
+        
+        .about-content {
+            padding: 20px !important;
+        }
+        
+        .section-title {
+            font-size: 2.5rem !important;
+            color: #333 !important;
+            margin-bottom: 20px !important;
+        }
+        
+        /* Forcer l'affichage de la section */
+        section { display: block !important; }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="loader">
+            <span style="--i:1"></span>
+            <span style="--i:2"></span>
+            <span style="--i:3"></span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <img src="assets/logo.png" alt="AMINE AI Logo" class="logo-img" width="90">
+                </a>
+                <div class="nav-toggle" id="navToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#accueil" class="nav-link active">Accueil</a></li>
+                    <li><a href="#services" class="nav-link">Services</a></li>
+                    <!-- <li><a href="#portfolio" class="nav-link">Portfolio</a></li> -->
+                    <li><a href="#apropos" class="nav-link">À Propos</a></li>
+                    <li><a href="#contact" class="nav-link btn btn-primary">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <div class="container">
+            <div class="hero-content" data-aos="fade-up">
+                <span class="hero-badge">Créateur d'expériences digitales</span>
+                <h1 class="hero-title">Donnez vie à votre <span class="gradient-text">identité visuelle</span></h1>
+                <p class="hero-subtitle">Solutions créatives combinant design graphique, stratégie digitale et innovation technique pour propulser votre marque.</p>
+                <div class="hero-buttons">
+                    <a href="#portfolio" class="btn btn-primary">
+                        <span>Voir nos réalisations</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#contact" class="btn btn-outline">
+                        <span>Discutons de votre projet</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="section-title">150+</span>
+                        <span class="stat-label">Projets</span>
+                    </div>
+                    <div class="stat">
+                        <span class="section-title">98%</span>
+                        <span class="stat-label">Satisfaction</span>
+                    </div>
+                    <div class="stat">
+                        <span class="section-title">5+</span>
+                        <span class="stat-label">Années d'expérience</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image" data-aos="fade-left">
+                <div class="hero-image-wrapper">
+                    <div class="floating-shapes">
+                        <div class="shape shape-1"></div>
+                        <div class="shape shape-2"></div>
+                        <div class="shape shape-3"></div>
+                    </div>
+                    <div class="hero-image-content">
+                        <img src="assets/hero-placeholder.svg" alt="Design créatif" class="hero-img">
+                        <div class="hero-card">
+                            <div class="hero-card-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="hero-card-content">
+                                <h4>Meilleure boite d'infographie en 2025</h4>
+                                <p>Là ou reside l'excellence en design</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-down">
+            <a href="#services" aria-label="Défiler vers la section suivante">
+                <span></span>
+                <span></span>
+                <span></span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="services-header" data-aos="fade-up">
+                <span class="section-tag">Nos Services</span>
+                <h2 class="section-title">Solutions Créatives sur Mesure</h2>
+                <p class="section-subtitle">Découvrez nos services professionnels conçus pour propulser votre marque vers de nouveaux sommets</p>
+            </div>
+            
+            <div class="service-tabs">
+                <button class="tab-btn active" data-category="all">Tous</button>
+                <button class="tab-btn" data-category="design">Design</button>
+                <button class="tab-btn" data-category="print">Impression</button>
+                <button class="tab-btn" data-category="digital">Digital</button>
+                <button class="tab-btn" data-category="consulting">Conseil</button>
+            </div>
+            
+            <div class="services-grid">
+                <!-- Service 1 - Design Graphique -->
+                <div class="service-card" data-category="design" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Design Graphique</h3>
+                    <p>Création d'identité visuelle percutante et de supports de communication qui captivent votre audience.</p>
+                    <ul class="service-features">
+                        <li>Identité visuelle & branding</li>
+                        <li>Charte graphique complète</li>
+                        <li>Supports print & digitaux</li>
+                        <li>Packaging créatif</li>
+                    </ul>
+                    <a href="#" class="service-link" data-service="design">Découvrir <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <!-- Service 2 - Sérigraphie & Impression -->
+                <div class="service-card" data-category="print" data-aos="fade-up" data-aos-delay="150">
+                    <div class="service-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3>Sérigraphie & Impression</h3>
+                    <p>Des impressions de haute qualité sur tous supports pour une communication visuelle impactante.</p>
+                    <ul class="service-features">
+                        <li>Sérigraphie textile</li>
+                        <li>Objets publicitaires</li>
+                        <li>Supports papiers & PLV</li>
+                        <li>Grand format</li>
+                    </ul>
+                    <a href="#" class="service-link" data-service="print">En savoir plus <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <!-- Service 3 - Marketing Digital -->
+                <div class="service-card" data-category="digital" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Marketing Digital</h3>
+                    <p>Stratégies digitales sur mesure pour accroître votre visibilité et générer des leads qualifiés.</p>
+                    <ul class="service-features">
+                        <li>Stratégie digitale</li>
+                        <li>Publicité en ligne</li>
+                        <li>Référencement (SEO/SEA)</li>
+                        <li>Email marketing</li>
+                    </ul>
+                    <a href="#" class="service-link" data-service="marketing">Explorer <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <!-- Service 4 - Communication Digitale -->
+                <div class="service-card" data-category="digital" data-aos="fade-up" data-aos-delay="250">
+                    <div class="service-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Communication Digitale</h3>
+                    <p>Création et gestion de contenu engageant pour une présence digitale marquante.</p>
+                    <ul class="service-features">
+                        <li>Réseaux sociaux</li>
+                        <li>Stratégie de contenu</li>
+                        <li>Community management</li>
+                        <li>Influence marketing</li>
+                    </ul>
+                    <a href="#" class="service-link" data-service="communication">Découvrir <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <!-- Service 5 - Gestion de Projet -->
+                <div class="service-card" data-category="consulting" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h3>Gestion de Projet</h3>
+                    <p>Accompagnement personnalisé pour mener à bien vos projets créatifs et digitaux.</p>
+                    <ul class="service-features">
+                        <li>Coordination technique</li>
+                        <li>Planification stratégique</li>
+                        <li>Suivi & reporting</li>
+                        <li>Gestion des ressources</li>
+                    </ul>
+                    <a href="#" class="service-link" data-service="gestion">En savoir plus <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <!-- Service 6 - Conseil & Formation -->
+                <div class="service-card" data-category="consulting" data-aos="fade-up" data-aos-delay="350">
+                    <div class="service-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Conseil & Formation</h3>
+                    <p>Expertise et formation pour maîtriser les outils et stratégies de communication moderne.</p>
+                    <ul class="service-features">
+                        <li>Audit stratégique</li>
+                        <li>Formation personnalisée</li>
+                        <li>Accompagnement</li>
+                        <li>Veille technologique</li>
+                    </ul>
+                    <a href="#" class="service-link" data-service="formation">Découvrir <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5" data-aos="fade-up">
+                <a href="#contact" class="btn btn-primary">
+                    <span>Parlez-nous de votre projet</span>
+                    <i class="fas fa-paper-plane ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Partenaires & Clients -->
+    <section class="partners-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">Collaborations</span>
+                <h2 class="section-title">Nos Partenaires & Clients</h2>
+                <p class="section-subtitle">Ils nous font confiance et nous leur rendons la pareille avec un service d'exception</p>
+                <div class="section-divider"></div>
+            </div>
+            
+            <div class="partners-container" data-aos="fade-up">
+                <div class="partners-track">
+                    <!-- Slide 1 -->
+                    <div class="partner-slide">
+                        <div class="partner-card">
+                            <div class="partner-logo">
+                                <img src="https://placehold.co/180x80/0070C0/FFFFFF/png?text=Partenaire+1" alt="Partenaire 1" loading="lazy">
+                            </div>
+                            <div class="partner-overlay">
+                                <h4>Entreprise Innovante</h4>
+                                <p>Depuis 2022</p>
+                                <a href="#" class="partner-link">Voir le projet <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        
+                        <div class="partner-card">
+                            <div class="partner-logo">
+                                <img src="https://placehold.co/180x80/FF6600/FFFFFF/png?text=Partenaire+2" alt="Partenaire 2" loading="lazy">
+                            </div>
+                            <div class="partner-overlay">
+                                <h4>Startup Créative</h4>
+                                <p>Depuis 2023</p>
+                                <a href="#" class="partner-link">Voir le projet <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        
+                        <div class="partner-card">
+                            <div class="partner-logo">
+                                <img src="https://placehold.co/180x80/333333/FFFFFF/png?text=Partenaire+3" alt="Partenaire 3" loading="lazy">
+                            </div>
+                            <div class="partner-overlay">
+                                <h4>Groupe International</h4>
+                                <p>Depuis 2021</p>
+                                <a href="#" class="partner-link">Voir le projet <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        
+                        <div class="partner-card">
+                            <div class="partner-logo">
+                                <img src="https://placehold.co/180x80/0070C0/FFFFFF/png?text=Partenaire+4" alt="Partenaire 4" loading="lazy">
+                            </div>
+                            <div class="partner-overlay">
+                                <h4>Agence Digitale</h4>
+                                <p>Depuis 2022</p>
+                                <a href="#" class="partner-link">Voir le projet <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        
+                        <div class="partner-card">
+                            <div class="partner-logo">
+                                <img src="https://placehold.co/180x80/FF6600/FFFFFF/png?text=Partenaire+5" alt="Partenaire 5" loading="lazy">
+                            </div>
+                            <div class="partner-overlay">
+                                <h4>Marque Premium</h4>
+                                <p>Depuis 2023</p>
+                                <a href="#" class="partner-link">Voir le projet <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        
+                        <div class="partner-card">
+                            <div class="partner-logo">
+                                <img src="https://placehold.co/180x80/333333/FFFFFF/png?text=Partenaire+6" alt="Partenaire 6" loading="lazy">
+                            </div>
+                            <div class="partner-overlay">
+                                <h4>Institution Publique</h4>
+                                <p>Depuis 2020</p>
+                                <a href="#" class="partner-link">Voir le projet <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 2 -->
+                    <div class="partner-slide">
+                        <div class="partner-card">
+                            <div class="partner-logo">
+                                <img src="https://placehold.co/180x80/0070C0/FFFFFF/png?text=Partenaire+3" alt="Partenaire 3" loading="lazy">
+                            </div>
+                            <div class="partner-overlay">
+                                <h4>Entreprise Tech</h4>
+                                <p>Depuis 2023</p>
+                                <a href="#" class="partner-link">Voir le projet <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        
+                        <div class="partner-card">
+                            <div class="partner-logo">
+                                <img src="https://placehold.co/180x80/FF6600/FFFFFF/png?text=Partenaire+4" alt="Partenaire 4" loading="lazy">
+                            </div>
+                            <div class="partner-overlay">
+                                <h4>Startup IA</h4>
+                                <p>Depuis 2023</p>
+                                <a href="#" class="partner-link">Voir le projet <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 3 -->
+                    <div class="partner-slide">
+                        <div class="partner-card">
+                            <div class="partner-logo">
+                                <img src="https://placehold.co/180x80/333333/FFFFFF/png?text=Partenaire+5" alt="Partenaire 5" loading="lazy">
+                            </div>
+                            <div class="partner-overlay">
+                                <h4>Agence Web</h4>
+                                <p>Depuis 2022</p>
+                                <a href="#" class="partner-link">Voir le projet <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        
+                        <div class="partner-card">
+                            <div class="partner-logo">
+                                <img src="https://placehold.co/180x80/0070C0/FFFFFF/png?text=Partenaire+6" alt="Partenaire 6" loading="lazy">
+                            </div>
+                            <div class="partner-overlay">
+                                <h4>Studio Créatif</h4>
+                                <p>Depuis 2023</p>
+                                <a href="#" class="partner-link">Voir le projet <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="partners-nav">
+                    <button class="partner-nav-btn prev-partner" aria-label="Précédent">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="partner-dots">
+                        <button class="partner-dot active" data-index="0" aria-label="Aller au slide 1"></button>
+                        <button class="partner-dot" data-index="1" aria-label="Aller au slide 2"></button>
+                        <button class="partner-dot" data-index="2" aria-label="Aller au slide 3"></button>
+                    </div>
+                    <button class="partner-nav-btn next-partner" aria-label="Suivant">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="partners-cta" data-aos="fade-up" data-aos-delay="200">
+                <p>Vous souhaitez devenir partenaire ou travailler avec nous ?</p>
+                <a href="#contact" class="btn btn-primary">Contactez-nous</a>
+            </div>
+        </div>
+        
+        <!-- Éléments de décoration -->
+        <div class="partners-shape-1"></div>
+        <div class="partners-shape-2"></div>
+    </section>
+
+    <!-- Service Modal -->
+    <div class="service-modal" id="serviceModal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <div class="modal-header">
+                <h2 id="modalServiceTitle">Design Graphique</h2>
+                <p id="modalServiceSubtitle">Donnez vie à votre identité visuelle</p>
+            </div>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img src="assets/service-placeholder.jpg" alt="Service Détails" id="modalServiceImage">
+                </div>
+                <div class="modal-details">
+                    <p id="modalServiceDescription">Notre service de design graphique transforme vos idées en visuels percutants qui captivent votre audience et renforcent l'identité de votre marque.</p>
+                    
+                    <h3>Nos Solutions</h3>
+                    <p>Nous proposons une gamme complète de services de design graphique adaptés à vos besoins spécifiques :</p>
+                    
+                    <div class="modal-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="feature-text">Création de logo et identité visuelle</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="feature-text">Charte graphique complète</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="feature-text">Supports print (cartes, flyers, affiches)</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="feature-text">Design d'interface utilisateur</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="feature-text">Packaging et étiquetage</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="feature-text">Illustrations et icônes personnalisées</div>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-cta">
+                        <a href="#contact" class="btn btn-primary">
+                            <span>Demander un devis</span>
+                            <i class="fas fa-paper-plane ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="about section-padding" id="apropos">
+        <div class="container">
+            <div class="about-container">
+                <div class="about-image" data-aos="fade-right">
+                    <div class="image-wrapper">
+                        <img src="assets/hero-placeholder.svg" alt="Notre équipe" class="main-image">
+                        <div class="experience-badge">
+                            <span class="years">5+</span>
+                            <span class="text">Années d'expérience</span>
+                        </div>
+                        <div class="floating-shape shape-1"></div>
+                        <div class="floating-shape shape-2"></div>
+                    </div>
+                </div>
+                
+                <div class="about-content" data-aos="fade-left">
+                    <span class="section-tag">Qui sommes-nous</span>
+                    <h2 class="section-title">Votre Partenaire Créatif</h2>
+                    
+                    <p class="about-text">AMINE AI est une agence créative spécialisée dans le design graphique, la sérigraphie et le marketing digital. Notre mission est d'aider les entreprises à se démarquer grâce à des solutions de communication innovantes et efficaces.</p>
+                    
+                    <p class="about-text">Forts de plusieurs années d'expérience, nous combinons créativité et expertise technique pour offrir à nos clients des résultats exceptionnels qui répondent à leurs objectifs commerciaux.</p>
+                    
+                    <div class="about-features">
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h3>Innovation</h3>
+                                <p>Nous repoussons les limites de la créativité pour des solutions uniques.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-medal"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h3>Excellence</h3>
+                                <p>Qualité et professionnalisme au cœur de chacune de nos réalisations.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-stats">
+                        <div class="stat">
+                            <span class="stat-number" data-count="150">150</span>
+                            <span class="stat-label">Projets</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" data-count="98">98%</span>
+                            <span class="stat-label">Clients Satisfaits</span>
+                        </div>
+                    </div>
+                    
+                    <div class="about-cta">
+                        <a href="#contact" class="btn btn-primary">
+                            <span>Discutons de votre projet</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Animated Background Elements -->
+        <div class="solution-shape solution-shape-1"></div>
+        <div class="solution-shape solution-shape-2"></div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">Témoignages</span>
+                <h2 class="section-title">Ils nous font confiance</h2>
+                <p class="section-subtitle">Découvrez ce que nos clients disent de leur expérience avec nous</p>
+            </div>
+            
+            <div class="testimonial-container">
+                <div class="testimonial-track">
+                    <!-- Témoignage 1 -->
+                    <div class="testimonial-card" data-aos="fade-up">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>4.8/5</span>
+                        </div>
+                        <div class="testimonial-content">
+                            <div class="quote-icon">
+                                <i class="fas fa-quote-left"></i>
+                            </div>
+                            <p class="testimonial-text">Une équipe professionnelle qui a su comprendre nos besoins et proposer des solutions créatives. Leur réactivité et leur expertise font toute la différence.</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">
+                                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Karim Benali">
+                                </div>
+                                <div class="author-info">
+                                    <h4>Karim Benali</h4>
+                                    <span>Directeur Marketing, Entreprise X</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- <div class="testimonial-company">
+                            <img src="https://via.placeholder.com/80x30?text=LOGO" alt="Entreprise X" class="company-logo">
+                        </div> -->
+                    </div>
+                    
+                    <!-- Témoignage 2 -->
+                    <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>4.0/5</span>
+                        </div>
+                        <div class="testimonial-content">
+                            <div class="quote-icon">
+                                <i class="fas fa-quote-left"></i>
+                            </div>
+                            <p class="testimonial-text">Collaborer avec AMINE AI a été une véritable bouffée d'air frais. Leur approche centrée sur les résultats et leur créativité ont dépassé nos attentes.</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">
+                                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Leila Moussa">
+                                </div>
+                                <div class="author-info">
+                                    <h4>Leila Moussa</h4>
+                                    <span>Fondatrice, Startup Y</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- <div class="testimonial-company">
+                            <img src="https://via.placeholder.com/80x30?text=STARTUP" alt="Startup Y" class="company-logo">
+                        </div> -->
+                    </div>
+                    
+                    <!-- Témoignage 3 -->
+                    <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>5.0/5</span>
+                        </div>
+                        <div class="testimonial-content">
+                            <div class="quote-icon">
+                                <i class="fas fa-quote-left"></i>
+                            </div>
+                            <p class="testimonial-text">Un accompagnement personnalisé et des résultats à la hauteur de nos attentes. L'équipe a su nous conseiller et nous guider tout au long du projet.</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">
+                                    <img src="https://randomuser.me/api/portraits/men/65.jpg" alt="Mehdi Zouhairi">
+                                </div>
+                                <div class="author-info">
+                                    <h4>Mehdi Zouhairi</h4>
+                                    <span>PDG, Groupe Z</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- <div class="testimonial-company">
+                            <img src="https://via.placeholder.com/80x30?text=Groupe+Z" alt="Groupe Z" class="company-logo">
+                        </div> -->
+                    </div>
+                </div>
+                
+                <div class="testimonial-nav">
+                    <button class="testimonial-prev" aria-label="Témoignage précédent">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="testimonial-dots">
+                        <button class="testimonial-dot active" aria-label="Afficher le témoignage 1"></button>
+                        <button class="testimonial-dot" aria-label="Afficher le témoignage 2"></button>
+                        <button class="testimonial-dot" aria-label="Afficher le témoignage 3"></button>
+                    </div>
+                    <button class="testimonial-next" aria-label="Témoignage suivant">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="testimonial-cta" data-aos="fade-up" data-aos-delay="300">
+                <p>Vous souhaitez partager votre expérience avec nous ?</p>
+                <a href="#contact" class="btn btn-outline">Laisser un avis</a>
+            </div>
+        </div>
+        
+        <!-- Éléments de décoration -->
+        <div class="testimonial-shape-1"></div>
+        <div class="testimonial-shape-2"></div>
+    </section>
+    
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-content" data-aos="fade-right">
+                <h2 class="section-title">Parlons de votre projet</h2>
+                <p class="section-subtitle">Nous sommes à votre écoute pour concrétiser vos idées</p>
+                <form id="contactForm" class="contact-form">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" required>
+                        <label for="name">Votre nom</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" required>
+                        <label for="email">Votre email</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="phone" name="phone">
+                        <label for="phone">Téléphone (optionnel)</label>
+                    </div>
+                    <div class="form-group">
+                        <select id="service" name="service" required>
+                            <option value="" disabled selected>Choisissez un service</option>
+                            <option value="design">Design Graphique</option>
+                            <option value="serigraphie">Sérigraphie & Impression</option>
+                            <option value="marketing">Marketing Digital</option>
+                            <option value="communication">Communication Digitale</option>
+                            <option value="autre">Autre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" rows="4" required></textarea>
+                        <label for="message">Décrivez votre projet</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Envoyer le message</button>
+                </form>
+            </div>
+            <div class="contact-info" data-aos="fade-left">
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>Adresse</h3>
+                        <p>Médina rue 22x33, Touba Toul, Touba Mbacké</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>Téléphone</h3>
+                        <p>+221 77 098 34 36 / +221 77 525 59 94</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>Email</h3>
+                        <p>fallmodouhann@gmail.com</p>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-behance"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <a href="#" class="logo">
+                        <span class="logo-text">AMINE <span class="highlight">AI</span></span>
+                    </a>
+                    <p>Votre partenaire en design graphique et communication digitale. Des solutions créatives pour une présence en ligne marquante.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Behance"><i class="fab fa-behance"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Liens rapides</h3>
+                    <ul>
+                        <li><a href="#accueil"><i class="fas fa-chevron-right"></i> Accueil</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-right"></i> Services</a></li>
+                        <li><a href="#portfolio"><i class="fas fa-chevron-right"></i> Portfolio</a></li>
+                        <li><a href="#a-propos"><i class="fas fa-chevron-right"></i> À Propos</a></li>
+                        <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-services">
+                    <h3>Nos Services</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-paint-brush"></i> Design Graphique</a></li>
+                        <li><a href="#"><i class="fas fa-print"></i> Sérigraphie</a></li>
+                        <li><a href="#"><i class="fas fa-print"></i> Impression</a></li>
+                        <li><a href="#"><i class="fas fa-bullhorn"></i> Marketing Digital</a></li>
+                        <li><a href="#"><i class="fas fa-globe"></i> Communication Digitale</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-newsletter">
+                    <h3>Newsletter</h3>
+                    <p>Abonnez-vous à notre newsletter pour recevoir nos actualités et offres spéciales.</p>
+                    <form class="newsletter-form">
+                        <div class="input-group">
+                            <input type="email" placeholder="Votre adresse email" required>
+                            <button type="submit" class="btn-newsletter">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </form>
+                    <div class="newsletter-note">
+                        <i class="fas fa-lock"></i> Vos informations sont sécurisées. Nous ne partageons pas vos données.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 AMINE AI. Tous droits réservés.</p>
+                <div class="footer-legal">
+                    <a href="#">Politique de confidentialité</a>
+                    <span class="divider">|</span>
+                    <a href="#">Conditions d'utilisation</a>
+                    <span class="divider">|</span>
+                    <a href="#">Mentions légales</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Back to Top Button -->
+        <a href="#" class="back-to-top" id="backToTop">
+            <i class="fas fa-arrow-up"></i>
+        </a>
+    </footer>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script src="https://kit.fontawesome.com/your-fontawesome-kit-id.js" crossorigin="anonymous"></script>
+    
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    <script src="js/services.js"></script>
+    <script src="js/about.js"></script>
+    <script src="js/fix-navigation.js"></script>
+    <script src="js/footer.js"></script>
+    <script src="js/testimonials.js"></script>
+    <script src="js/partners.js"></script>
+    
+    <!-- Script de débogage -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('=== DÉBOGAGE SECTION À PROPOS ===');
+        
+        // Vérifier si la section existe
+        const aboutSection = document.getElementById('apropos');
+        console.log('Section À Propos trouvée:', aboutSection !== null);
+        
+        if (aboutSection) {
+            console.log('Styles de la section:', window.getComputedStyle(aboutSection));
+            console.log('Contenu HTML:', aboutSection.outerHTML.substring(0, 500) + '...');
+            
+            // Forcer l'affichage de la section pour le débogage
+            aboutSection.style.display = 'block';
+            aboutSection.style.visibility = 'visible';
+            aboutSection.style.opacity = '1';
+            aboutSection.style.height = 'auto';
+            aboutSection.style.overflow = 'visible';
+            aboutSection.style.position = 'relative';
+            aboutSection.style.zIndex = '9999';
+            aboutSection.style.backgroundColor = '#f9fbfd';
+            aboutSection.style.padding = '100px 0';
+            aboutSection.style.border = '3px solid red';
+        } else {
+            console.error('ERREUR: La section avec l\'ID "apropos" n\'a pas été trouvée dans le document.');
+        }
+        
+        // Vérifier si le conteneur about-container existe
+        const aboutContainer = document.querySelector('.about-container');
+        console.log('Conteneur about-container trouvé:', aboutContainer !== null);
+        
+        if (aboutContainer) {
+            aboutContainer.style.display = 'grid';
+            aboutContainer.style.gridTemplateColumns = '1fr 1fr';
+            aboutContainer.style.gap = '60px';
+            aboutContainer.style.alignItems = 'center';
+            aboutContainer.style.maxWidth = '1200px';
+            aboutContainer.style.margin = '0 auto';
+            aboutContainer.style.padding = '0 15px';
+        }
+        
+        console.log('=== FIN DU DÉBOGAGE ===');
+    });
+    </script>
+</body>
+</html>
